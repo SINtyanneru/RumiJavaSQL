@@ -1,6 +1,7 @@
 package su.rumishistem.rumi_java_sql;
 
 import java.sql.*;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -93,6 +94,8 @@ public class SQLC implements AutoCloseable{
 				stmt.setBytes(i+1, (byte[]) param);
 			} else if (c == Byte.class) {
 				stmt.setByte(i+1, (Byte) param);
+			} else if (c == LocalDateTime.class) {
+				stmt.setObject(i+1, (LocalDateTime) param);
 			} else {
 				throw new RuntimeException(c.getSimpleName() + "という型は未対応です");
 			}
